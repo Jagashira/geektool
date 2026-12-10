@@ -8,28 +8,30 @@
     background: transparent;
     font-family: "JetBrainsMono Nerd Font", monospace;
     color: #fff;
-    font-size: 14px;
+    font-size: 18px;
     line-height: 1.4;
     text-align: center;
   }
   h2 {
     margin: 0 0 6px;
-    font-size: 16px;
+    font-size: 21px;
     font-weight: bold;
     color: #fff;
   }
   table { border-collapse: collapse; margin:auto; }
   th { color:#aaa; font-weight:400; padding:2px 6px; }
   td {
-    width: 22px; height: 22px;
+    width: 34px; height: 31px;
     padding:2px;
   }
   td.today {
-    background:#fff;
+    background:#a5efd9;
     color:#000;
     border-radius:4px;
     font-weight:bold;
   }
+  .sat { color:#a7d4ff; }
+  .sun { color:#ffb8b8; }
 </style>
 </head>
 <body>
@@ -37,21 +39,22 @@
 (function(){
   const now=new Date();
   const y=now.getFullYear(), m=now.getMonth();
-  const first=new Date(y,m,1).getDay();
+  const first=(new Date(y,m,1).getDay()+6)%7;
   const days=new Date(y,m+1,0).getDate();
-  const wd=["Su","Mo","Tu","We","Th","Fr","Sa"];
+  const wd=["Mo","Tu","We","Th","Fr","Sa","Su"];
+  const weekend=w=>w===5?"sat":w===6?"sun":"";
 
   // 年月ヘッダー
   document.write(`<h2>${y} ${m+1}</h2>`);
 
   // カレンダー
   let html=`<table><tr>`;
-  wd.forEach(d=>{html+=`<th>${d}</th>`});
+  wd.forEach((d,w)=>{html+=`<th class="${weekend(w)}">${d}</th>`});
   html+="</tr><tr>";
   for(let i=0;i<first;i++) html+="<td></td>";
   for(let d=1;d<=days;d++){
     const w=(first+d-1)%7;
-    const cls=(d===now.getDate())?"today":"";
+    const cls=(d===now.getDate())?"today":weekend(w);
     html+=`<td class="${cls}">${d}</td>`;
     if(w===6) html+="</tr><tr>";
   }

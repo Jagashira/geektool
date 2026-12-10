@@ -61,6 +61,7 @@ const TWENTY_FOUR_HOUR = true;
 const TIMEZONE = null;
 const MINUTE_OFFSET = 0;
 const SHOW_PLATE = true;
+const SHOW_SECOND_HAND = true;
 
 (function () {
   const canvas = document.getElementById('dial');
@@ -201,7 +202,9 @@ const SHOW_PLATE = true;
     // 針（時=太・短、分=中、秒=細・長）
     hand(aHr,  r*0.56, 4.6, 'rgba(255,255,255,0.98)', 10);
     hand(aMin, r*0.80, 3.2, 'rgba(255,255,255,0.96)', 12);
-    hand(aSec, r*0.86, 1.6, 'rgba(255,255,255,0.85)', 10);
+    if (SHOW_SECOND_HAND) {
+      hand(aSec, r*0.86, 1.6, 'rgba(255,255,255,0.85)', 10);
+    }
 
     // センターキャップ（白＋黒縁）
     ctx.beginPath();
